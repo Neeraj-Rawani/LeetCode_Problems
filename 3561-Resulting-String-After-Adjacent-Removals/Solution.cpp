@@ -1,0 +1,15 @@
+class Solution {
+public:
+    static string resultingString(string& s) {
+        int n=0;
+        constexpr int N=1e5;
+        char t[N];
+        for (char c : s) {
+            if (n>0 && (abs(t[n-1]-c)==1 || abs(t[n-1]-c)==25) )
+                n--;  // cancel with last character in result string
+            else 
+                t[n++]=c;
+        }
+        return string(t, t+n);
+    }
+};
